@@ -8,6 +8,73 @@ For SempPi install the following on raspebrry pi:
 * SSDP Library with `pip install ssdpy` 
 * Install Flask wiht `pip install flask` 
 
+### get mac id
+```
+import uuid
+macaddr = uuid.getnode()
+
+#macaddr = ':'.join(("%012X" % macaddr)[i : i + 2] for i in range(0, 12, 2))
+print (macaddr)
+```
+
+### date time
+```
+import datetime
+x = datetime.datetime.now()
+print(x.strftime("%a %b %d %H:%M:%S %Y"))
+```
+
+### parse M-SERCH request
+```
+msg =("M-SEARCH * HTTP/1.1\r\n" +
+      "HOST: 239.255.255.250:1900\r\n"+
+      "MAN: ssdp:discover\r\n" +
+      "MX: 10\r\n" +
+      "ST: uuid:ssdp:all\r\n\r\n") 
+lines = msg.splitlines()
+
+if lines[0][:8] == "M-SEARCH":
+    i = 1
+    for line in lines:
+        i = i + 1
+        if line[:12] == "ST: ssdp:all":
+            print (str(i) + " -> generic ST: ->" + line)
+        if line[:8] == "ST: urn:":
+            print (str(i) + " -> device type ST: ->" + line)
+        if line[:9] == "ST: uuid:":
+            print (str(i) + ". uuid ST: -> " + line)
+```
+
+### object iteration
+```
+class IterRegistry(type):
+    def __iter__(cls):
+        return iter(cls._registry)
+
+class a(metaclass=IterRegistry):
+    __metaclass__ = IterRegistry
+    _registry = []
+
+    num_of_objects = 0
+
+    def __init__(self, name):
+        self._registry.append(self)
+        a.num_of_objects += 1
+        self.name = name
+        print (self.name)
+
+    def get_name():
+        return self.name    
+
+
+A1 = a("obj-1")
+A2 = a("obj-2")
+
+print("Num of Obj: " + str(a.num_of_objects))
+
+for aa in a:
+    print("iter: " + aa.name)
+```
 
 
 ```
