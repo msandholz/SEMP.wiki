@@ -4,9 +4,8 @@
 
 # SempPi
 For SempPi install the following on raspebrry pi:
-* PIP installer with `sudo apt-get install python-pip`
-* SSDP Library with `pip install ssdpy` 
-* Install Flask wiht `pip install flask` 
+* PIP installer with `sudo apt-get install python-pip` or `sudo apt-get install python3-pip` for python 3
+* Install Flask wiht `pip install flask` or  `pip install flask` for python 3
 
 ### get mac id
 ```
